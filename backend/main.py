@@ -1,6 +1,13 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 
 projects = [
     {
@@ -14,6 +21,12 @@ projects = [
         "name": "Expense Tracker",
         "status": "Completed",
         "progress": 100
+    },
+    {
+        "id": 3,
+        "name": "Coast Check",
+        "status": "Completed",
+        "progress": 100
     }
 ]
 
@@ -24,6 +37,10 @@ def health_check():
             "application": "ProjectHub",
             "version": "1.0.0"
             }
+
+@app.get("/projects")
+def get_projects():
+    return projects
 
 @app.get("/projects/{project_id}")
 def get_project(project_id: int):
