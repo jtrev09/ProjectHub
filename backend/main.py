@@ -14,7 +14,7 @@ projects = [
         "id": 1,
         "name": "ProjectHub",
         "status": "In Progress",
-        "progress": 25
+        "progress": 45
     },
     {
         "id": 2,
@@ -25,8 +25,14 @@ projects = [
     {
         "id": 3,
         "name": "Coast Check",
-        "status": "Completed",
-        "progress": 100
+        "status": "In Progress",
+        "progress": 75
+    },
+    {
+        "id": 4,
+        "name": "Inventory Management",
+        "status": "Not Started",
+        "progress": 0
     }
 ]
 

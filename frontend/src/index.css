@@ -1,0 +1,33 @@
+:root{
+  --background: #0F172A;
+  --sidebar: #111827;
+  --card: #1E293B;
+  --primary: #3B82F6;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --border: #334155;
+
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+p {
+  color: var(--text-secondary);
+  
+
+}

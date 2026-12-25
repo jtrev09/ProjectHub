@@ -1,6 +1,7 @@
 import './App.css'
 import { useState } from 'react'
 import ProjectCard from './components/ProjectCard'
+import Sidebar from './components/SideBar'
 
 // Dashboard component for managing and displaying projects
 function Dashboard() {
@@ -29,15 +30,19 @@ function Dashboard() {
   }
 
   return (
-    <div>
+    <div className="dashboard">
       <h2>Dashboard</h2>
       <p>Manage your projects and track your progress.</p>
-      <button onClick={loadProjects} disabled={loading}>
+      <button 
+        className="primary-button" 
+        onClick={loadProjects} 
+        disabled={loading}
+      >
         {loading ? 'Loading...' : 'Load projects'}
       </button>
       {error && <p style={{ color: 'red' }}>{error}</p>}
       <p>Total Projects: {projects.length}</p>
-      <div>
+      <div className="projects-grid">
         {projects.map(project => (
           <ProjectCard
             key={project.id}
@@ -53,9 +58,11 @@ function Dashboard() {
 
 function App() {
   return (
-    <div>
-      <h1>ProjectHub</h1>
+    <div className="app-layout">
+      <Sidebar />
+      <main className="main-content">
       <Dashboard />
+      </main>
     </div>
   )
 }
